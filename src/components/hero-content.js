@@ -47,17 +47,14 @@ const HeroContent = () => {
 
                 {/* tagline */}
                 <p className="font-geom mt-5 max-w-2xl text-lg font-medium text-balance text-foreground/80 sm:text-xl">
-                    I build{' '}
-                    <span className="text-gradient-accent">
-                        AI-powered products
-                    </span>{' '}
-                    — from ML &amp; deep learning to GenAI agents and full-stack MERN.
+                    I build <span className="text-gradient-accent">AI-powered products</span> — from
+                    ML &amp; deep learning to GenAI agents and full-stack MERN.
                 </p>
 
                 {/* sub-tagline */}
                 <p className="font-geom mt-4 max-w-xl text-pretty leading-relaxed text-muted-foreground">
-                    2x Intern · Kaggle 2x Expert · 1x Hackathon Winner. Currently turning
-                    data-driven ideas into real, shipped applications.
+                    AI/ML Engineer @ Ethics Infotech · 2x Intern · Kaggle 2x Expert · 1x Hackathon
+                    Winner. Building data-driven ideas into shipped applications.
                 </p>
 
                 {/* CTAs */}
@@ -75,11 +72,7 @@ const HeroContent = () => {
                         View my work
                         <PiArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </ClipButton>
-                    <ClipOutlineButton
-                        href="/resume.pdf"
-                        download
-                        innerClassName="px-7 py-3.5"
-                    >
+                    <ClipOutlineButton href="/resume.pdf" download innerClassName="px-7 py-3.5">
                         <PiDownloadSimple className="size-4" />
                         Download Resume
                     </ClipOutlineButton>

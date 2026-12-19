@@ -7,6 +7,15 @@ import ClipCard from './ui/clip-card';
 
 const experiences = [
     {
+        role: 'AI/ML Engineer',
+        company: 'Ethics Infotech',
+        companyUrl: 'https://ethicsinfotech.in/',
+        employmentType: 'Full-time',
+        location: 'Vadodara, Gujarat, India • On-site',
+        duration: 'Nov 2026 – Present · 2 mos',
+        points: [],
+    },
+    {
         role: 'AI/ML Project Tutorial Instructor (Freelance)',
         company: 'Apna College',
         companyUrl: 'https://www.apnacollege.in/',
@@ -57,7 +66,11 @@ const ExperienceContent = () => {
 
                     <div className="space-y-8">
                         {experiences.map((exp, index) => (
-                            <Reveal key={index} delay={index * 0.08} className="relative pl-12 md:pl-16">
+                            <Reveal
+                                key={index}
+                                delay={index * 0.08}
+                                className="relative pl-12 md:pl-16"
+                            >
                                 {/* timeline node */}
                                 <div className="absolute top-1 left-0 flex size-8 items-center justify-center rounded-full bg-background ring-1 ring-primary md:size-10">
                                     <span className="flex size-6 items-center justify-center rounded-full bg-primary text-foreground md:size-7">
@@ -78,30 +91,44 @@ const ExperienceContent = () => {
                                         </span>
                                     </div>
 
-                                    <a
-                                        href={exp.companyUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 text-gradient-accent font-medium hover:underline"
-                                    >
-                                        {exp.company}
-                                        <PiArrowUpRight className="size-3.5 text-accent-2" />
-                                    </a>
+                                    {exp.companyUrl ? (
+                                        <a
+                                            href={exp.companyUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 text-gradient-accent font-medium hover:underline"
+                                        >
+                                            {exp.company}
+                                            <PiArrowUpRight className="size-3.5 text-accent-2" />
+                                        </a>
+                                    ) : (
+                                        <span className="font-medium text-foreground">
+                                            {exp.company}
+                                        </span>
+                                    )}
+                                    {exp.employmentType && (
+                                        <span className="text-muted-foreground">
+                                            {' '}
+                                            · {exp.employmentType}
+                                        </span>
+                                    )}
                                     <p className="mt-1 text-sm text-muted-foreground">
                                         {exp.location}
                                     </p>
 
-                                    <ul className="mt-4 space-y-2">
-                                        {exp.points.map((point, i) => (
-                                            <li
-                                                key={i}
-                                                className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
-                                            >
-                                                <span className="mt-1.5 size-1.5 flex-shrink-0 rounded-full bg-primary" />
-                                                {point}
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    {exp.points.length > 0 && (
+                                        <ul className="mt-4 space-y-2">
+                                            {exp.points.map((point, i) => (
+                                                <li
+                                                    key={i}
+                                                    className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                                                >
+                                                    <span className="mt-1.5 size-1.5 flex-shrink-0 rounded-full bg-primary" />
+                                                    {point}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </ClipCard>
                             </Reveal>
                         ))}

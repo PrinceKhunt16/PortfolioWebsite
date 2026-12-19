@@ -32,9 +32,7 @@ const Navbar = () => {
 
     // lightweight scroll-spy for the active link
     useEffect(() => {
-        const sections = navItems
-            .map((i) => document.querySelector(i.href))
-            .filter(Boolean);
+        const sections = navItems.map((i) => document.querySelector(i.href)).filter(Boolean);
         if (!sections.length || typeof IntersectionObserver === 'undefined') return;
 
         const io = new IntersectionObserver(
@@ -43,7 +41,7 @@ const Navbar = () => {
                     if (e.isIntersecting) setActive(`#${e.target.id}`);
                 });
             },
-            { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+            { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
         );
         sections.forEach((s) => io.observe(s));
         return () => io.disconnect();
@@ -63,7 +61,7 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`fixed inset-x-0 top-9 z-50 border-y transition-all duration-300 ${
+            className={`fixed inset-x-0 top-0 z-50 border-y transition-all duration-300 ${
                 scrolled
                     ? 'border-border bg-background/80 shadow-[0_8px_30px_var(--shadow-tint-soft)] backdrop-blur-xl'
                     : 'border-transparent bg-background/55 backdrop-blur-md'
@@ -114,7 +112,7 @@ const Navbar = () => {
                             onClick={(e) => handleClick(e, '#contact')}
                             innerClassName="px-4 py-2 text-xs"
                             className="hidden sm:inline-flex"
-                        > 
+                        >
                             Get in touch
                             <PiArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </ClipButton>
